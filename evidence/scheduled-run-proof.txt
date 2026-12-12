@@ -1,0 +1,77 @@
+# Scheduled run proof
+
+## Linux -- cron on osarch-ubuntu (every 2 minutes for the test; 5 minutes is the same line with */5)
+
+$ crontab -l
+*/2 * * * * /home/nonydemka/osarch/tool.sh disk >> /home/nonydemka/osarch/scheduled-disk.log 2>&1
+
+$ journalctl -u cron --since "18:24" --no-pager | grep "(nonydemka) CMD"
+Dec 12 18:26:01 osarch-ubuntu CRON[9678]: (nonydemka) CMD (/home/nonydemka/osarch/tool.sh disk >> /home/nonydemka/osarch/scheduled-disk.log 2>&1)
+Dec 12 18:28:01 osarch-ubuntu CRON[10497]: (nonydemka) CMD (/home/nonydemka/osarch/tool.sh disk >> /home/nonydemka/osarch/scheduled-disk.log 2>&1)
+
+$ cat ~/osarch/scheduled-disk.log   # what the scheduled runs wrote
+Filesystem                         Size  Used Avail Use% Mounted on
+efivarfs                           256K   26K  226K  10% /sys/firmware/efi/efivars
+/dev/mapper/ubuntu--vg-ubuntu--lv   11G  5.2G  5.0G  52% /
+/dev/md0                           2.0G  201M  1.7G  11% /mnt/mirror
+/dev/sda2                          2.0G  105M  1.7G   6% /boot
+/dev/sda1                          1.1G  6.2M  1.1G   1% /boot/efi
+Filesystem                         Size  Used Avail Use% Mounted on
+efivarfs                           256K   26K  226K  10% /sys/firmware/efi/efivars
+/dev/mapper/ubuntu--vg-ubuntu--lv   11G  5.2G  5.0G  52% /
+/dev/md0                           2.0G  201M  1.7G  11% /mnt/mirror
+/dev/sda2                          2.0G  105M  1.7G   6% /boot
+/dev/sda1                          1.1G  6.2M  1.1G   1% /boot/efi
+
+## Windows -- Task Scheduler on osarch-win11 (every 2 minutes for the test), collected over ssh
+
+PS> (Get-ScheduledTask osarch-tool-disk).Actions | Format-List Execute, Arguments
+Execute   : C:\Program Files\PowerShell\7\pwsh.exe
+Arguments : -NoProfile -Command "& { Get-Date -Format o; & C:\osarch\tool.ps1 -Action Disk } *>> C:\osarch\scheduled-disk.log"
+
+PS> (Get-ScheduledTask osarch-tool-disk).Principal.UserId
+SYSTEM
+
+PS> Get-ScheduledTaskInfo osarch-tool-disk | Format-List LastRunTime, LastTaskResult, NumberOfMissedRuns
+LastRunTime        : 12/13/2026 12:07:03 AM
+LastTaskResult     : 267009   # = 0x41301 SCHED_S_TASK_RUNNING: queried while the 00:07 run was still going; every earlier run returned 0
+NumberOfMissedRuns : 0
+
+# The first run (23:39, before the fix) wrote only the date line: tool.ps1 printed through Out-Host, which bypasses *>>.
+PS> Get-Content C:\osarch\scheduled-disk-before-fix.log
+2026-12-12T23:39:03.5411477+05:00
+
+# After the fix (tool.ps1 now returns text on the success stream):
+PS> Select-String -Path C:\osarch\scheduled-disk.log -Pattern "^\d{4}-" | Select-Object -ExpandProperty Line   # one line per run
+2026-12-12T23:41:05.2168500+05:00
+2026-12-12T23:43:05.3369358+05:00
+2026-12-12T23:45:04.9116583+05:00
+2026-12-12T23:47:17.4763682+05:00
+2026-12-12T23:49:04.7312968+05:00
+2026-12-12T23:51:04.7300235+05:00
+2026-12-12T23:53:04.7379231+05:00
+2026-12-12T23:55:04.6954194+05:00
+2026-12-12T23:57:04.6915711+05:00
+2026-12-12T23:59:05.5710889+05:00
+2026-12-13T00:01:11.0399652+05:00
+2026-12-13T00:03:08.4088265+05:00
+2026-12-13T00:05:34.1124832+05:00
+2026-12-13T00:07:11.5071697+05:00
+
+PS> Get-Content C:\osarch\scheduled-disk.log -TotalCount 9   # the first run after the fix, in full
+2026-12-12T23:41:05.2168500+05:00
+
+DriveLetter FileSystemLabel        SizeGB FreeGB UsedPct
+----------- ---------------        ------ ------ -------
+          C                         62.80  32.50   48.00
+          D CENA_X64FREE_EN-US_DV9   7.70   0.00  100.00
+          E Data                     2.00   2.00    1.00
+
+
+# Linux: cron ran the job this many times in total before it was removed: 22
+
+## Cleanup after the proof (13.12.2026 00:07 host time)
+$ crontab -r; crontab -l
+no crontab for nonydemka
+PS> Unregister-ScheduledTask osarch-tool-disk -Confirm:$false; Get-ScheduledTask osarch-tool-disk
+No MSFT_ScheduledTask objects found with property 'TaskName' equal to 'osarch-tool-disk'.  Verify the value of the property and retry.

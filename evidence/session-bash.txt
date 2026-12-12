@@ -1,0 +1,79 @@
+Script started on 2026-12-12 18:23:50+00:00 [COMMAND="./tool.sh" TERM="xterm" TTY="/dev/pts/0" COLUMNS="-1" LINES="-1"]
+1
+2
+/var/log
+3
+4
+q
+
+  1) Disk usage
+  2) Ten largest files under a path
+  3) Last twenty log entries
+  4) Logged-on users
+  q) Quit
+Choose 1-4 or q: Filesystem                         Size  Used Avail Use% Mounted on
+efivarfs                           256K   26K  226K  10% /sys/firmware/efi/efivars
+/dev/mapper/ubuntu--vg-ubuntu--lv   11G  5.2G  5.0G  52% /
+/dev/md0                           2.0G  201M  1.7G  11% /mnt/mirror
+/dev/sda2                          2.0G  105M  1.7G   6% /boot
+/dev/sda1                          1.1G  6.2M  1.1G   1% /boot/efi
+
+  1) Disk usage
+  2) Ten largest files under a path
+  3) Last twenty log entries
+  4) Logged-on users
+  q) Quit
+Choose 1-4 or q: Path [.]:        8.0 MiB  /var/log/journal/ad7c1ba3464a4538abf0c58176deff76/user-1000.journal
+       8.0 MiB  /var/log/journal/ad7c1ba3464a4538abf0c58176deff76/user-1000@ebef71ea883a45eca96f227e7f7b4966-0000000000002474-00066272dcc0bd94.journal
+       8.0 MiB  /var/log/journal/ad7c1ba3464a4538abf0c58176deff76/user-1000@c7f837bac45e4d28b2a3c165a17e6d1a-0000000000001923-000662725c40d7b6.journal
+       8.0 MiB  /var/log/journal/ad7c1ba3464a4538abf0c58176deff76/user-1000@bc49e41320224b03bbaaaec87af4fa57-0000000000000b6e-0006627062aaee84.journal
+       8.0 MiB  /var/log/journal/ad7c1ba3464a4538abf0c58176deff76/user-1000@b29b3f8d9bb6441f92bb9e20f622e8ed-00000000000029c1-000662731504e591.journal
+       8.0 MiB  /var/log/journal/ad7c1ba3464a4538abf0c58176deff76/user-1000@a5cc6ca627a8433e823c1d0c711f3287-0000000000001fdc-00066272c55e5009.journal
+       8.0 MiB  /var/log/journal/ad7c1ba3464a4538abf0c58176deff76/user-1000@9f77312e19984ed489e4bb1e44671ce4-0000000000000681-000662703f8981fe.journal
+       8.0 MiB  /var/log/journal/ad7c1ba3464a4538abf0c58176deff76/user-1000@2d26c5230cee498fb2f6571d11157a9d-00000000000014e5-00066270a8a66bdd.journal
+       8.0 MiB  /var/log/journal/ad7c1ba3464a4538abf0c58176deff76/user-1000@05d5539820534232ab9c14c7cb14b5f5-0000000000003201-00066273234a8c06.journal
+       8.0 MiB  /var/log/journal/ad7c1ba3464a4538abf0c58176deff76/system.journal
+
+  1) Disk usage
+  2) Ten largest files under a path
+  3) Last twenty log entries
+  4) Logged-on users
+  q) Quit
+Choose 1-4 or q: Dec 12 18:23:49 osarch-ubuntu sshd[7957]: Received disconnect from 10.0.50.1 port 61488:11: disconnected by user
+Dec 12 18:23:49 osarch-ubuntu sshd[7957]: Disconnected from user nonydemka 10.0.50.1 port 61488
+Dec 12 18:23:49 osarch-ubuntu sshd[7909]: pam_unix(sshd:session): session closed for user nonydemka
+Dec 12 18:23:49 osarch-ubuntu systemd[1]: session-122.scope: Deactivated successfully.
+Dec 12 18:23:49 osarch-ubuntu systemd-logind[872]: Session 122 logged out. Waiting for processes to exit.
+Dec 12 18:23:49 osarch-ubuntu systemd-logind[872]: Removed session 122.
+Dec 12 18:23:50 osarch-ubuntu sshd[7959]: Accepted publickey for nonydemka from 10.0.50.1 port 61489 ssh2: ED25519 SHA256:5LcSJk2gJl8CJM7VrBm57o4piVoKmqD8bBLXur9Pe2k
+Dec 12 18:23:50 osarch-ubuntu sshd[7959]: pam_unix(sshd:session): session opened for user nonydemka(uid=1000) by nonydemka(uid=0)
+Dec 12 18:23:50 osarch-ubuntu systemd-logind[872]: New session 123 of user nonydemka.
+Dec 12 18:23:50 osarch-ubuntu systemd[1]: Started session-123.scope - Session 123 of User nonydemka.
+Dec 12 18:23:50 osarch-ubuntu sshd[8007]: Received disconnect from 10.0.50.1 port 61489:11: disconnected by user
+Dec 12 18:23:50 osarch-ubuntu sshd[8007]: Disconnected from user nonydemka 10.0.50.1 port 61489
+Dec 12 18:23:50 osarch-ubuntu sshd[7959]: pam_unix(sshd:session): session closed for user nonydemka
+Dec 12 18:23:50 osarch-ubuntu systemd[1]: session-123.scope: Deactivated successfully.
+Dec 12 18:23:50 osarch-ubuntu systemd-logind[872]: Session 123 logged out. Waiting for processes to exit.
+Dec 12 18:23:50 osarch-ubuntu systemd-logind[872]: Removed session 123.
+Dec 12 18:23:50 osarch-ubuntu sshd[8010]: Accepted publickey for nonydemka from 10.0.50.1 port 61490 ssh2: ED25519 SHA256:5LcSJk2gJl8CJM7VrBm57o4piVoKmqD8bBLXur9Pe2k
+Dec 12 18:23:50 osarch-ubuntu sshd[8010]: pam_unix(sshd:session): session opened for user nonydemka(uid=1000) by nonydemka(uid=0)
+Dec 12 18:23:50 osarch-ubuntu systemd-logind[872]: New session 124 of user nonydemka.
+Dec 12 18:23:50 osarch-ubuntu systemd[1]: Started session-124.scope - Session 124 of User nonydemka.
+
+  1) Disk usage
+  2) Ten largest files under a path
+  3) Last twenty log entries
+  4) Logged-on users
+  q) Quit
+Choose 1-4 or q: Terminal logins (who):
+nonydemka pts/0        2026-12-12 18:23 (10.0.50.1)
+All sessions, including ssh without a terminal (loginctl):
+124 1000 nonydemka - pts/0 active no -
+
+  1) Disk usage
+  2) Ten largest files under a path
+  3) Last twenty log entries
+  4) Logged-on users
+  q) Quit
+Choose 1-4 or q: 
+Script done on 2026-12-12 18:23:50+00:00 [COMMAND_EXIT_CODE="0"]

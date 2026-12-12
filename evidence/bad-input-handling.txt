@@ -1,0 +1,62 @@
+# Bad input -- bash (osarch-ubuntu over ssh), 12.12.2026 23:22 host time
+
+$ ./tool.sh foo; echo "exit $?"
+tool.sh: unknown action 'foo'. Use one of: disk, largest [path], logs, users.
+exit 2
+
+$ ./tool.sh largest /nope; echo "exit $?"
+tool.sh: path '/nope' does not exist.
+exit 1
+
+$ ./tool.sh largest /etc/hostname; echo "exit $?"
+tool.sh: '/etc/hostname' is a file, not a directory. Give a directory to search.
+exit 1
+
+$ ./tool.sh largest /root; echo "exit $?"
+tool.sh: no permission to read '/root'. Try: sudo ./tool.sh largest '/root'
+exit 1
+
+$ ./tool.sh largest /tmp /var; echo "exit $?"
+tool.sh: 'largest' takes one path. Quote paths with spaces.
+exit 1
+
+$ ./tool.sh disk extra; echo "exit $?"
+tool.sh: 'disk' takes no arguments.
+exit 1
+
+$ ./tool.sh largest 'dir with spaces that does not exist'; echo "exit $?"
+tool.sh: path 'dir with spaces that does not exist' does not exist.
+exit 1
+
+$ printf "9\nabc\n\nq\n" | ./tool.sh   # menu: 9, abc, empty line, then q
+'9' is not on the menu. Type 1, 2, 3, 4 or q.
+'abc' is not on the menu. Type 1, 2, 3, 4 or q.
+'' is not on the menu. Type 1, 2, 3, 4 or q.
+exit 0
+
+# Bad input -- PowerShell (osarch-win11 over ssh, pwsh 7.7.1), 12.12.2026 23:41 host time
+
+PS> pwsh -File .\tool.ps1 -Action Foo; $LASTEXITCODE
+tool.ps1: Cannot validate argument on parameter 'Action'. The argument "Foo" does not belong to the set "Disk,Largest,Logs,Users" specified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.
+exit 1
+
+PS> pwsh -File .\tool.ps1 -Action Largest -Path C:\nope; $LASTEXITCODE
+tool.ps1: Path 'C:\nope' does not exist.
+exit 1
+
+PS> pwsh -File .\tool.ps1 -Action Largest -Path C:\Windows\win.ini; $LASTEXITCODE
+tool.ps1: 'C:\Windows\win.ini' is a file, not a folder. Give a folder to search.
+exit 1
+
+PS> pwsh -File .\tool.ps1 -Action Largest -Path 'C:\folder with spaces that does not exist'; $LASTEXITCODE
+tool.ps1: Path 'C:\folder with spaces that does not exist' does not exist.
+exit 1
+
+# menu, typed: 9, abc, (empty), 2 then C:\nope, q -- Start-Transcript does not record what Read-Host read, only what the script printed
+'9' is not on the menu. Type 1, 2, 3, 4 or q.
+'abc' is not on the menu. Type 1, 2, 3, 4 or q.
+'' is not on the menu. Type 1, 2, 3, 4 or q.
+PS>TerminatingError(): "Path 'C:\nope' does not exist."
+>> TerminatingError(): "Path 'C:\nope' does not exist."
+tool.ps1: Path 'C:\nope' does not exist.
+# The two "TerminatingError" lines are how Start-Transcript logs a caught throw; on screen the user sees only the red "tool.ps1: ..." line and the menu again.

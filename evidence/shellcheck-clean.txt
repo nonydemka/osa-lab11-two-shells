@@ -1,0 +1,11 @@
+# ShellCheck on osarch-ubuntu, 12.12.2026 23:22 host time
+
+$ shellcheck --version | head -2
+ShellCheck - shell script analysis tool
+version: 0.9.0
+
+$ sha256sum ~/osarch/tool.sh   # same file as scripts/tool.sh in the repo
+a9dbac08ade934e9badf0fb7bc4122a4652dd154966690c0b0e439ad78c905ba  /home/nonydemka/osarch/tool.sh
+
+$ shellcheck -S style ~/osarch/tool.sh; echo "exit $?"
+exit 0

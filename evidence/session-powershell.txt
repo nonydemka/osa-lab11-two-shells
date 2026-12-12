@@ -1,0 +1,97 @@
+**********************
+PowerShell transcript start
+Start time: 20261212234101
+Username: DESKTOP-3CKTF0G\nonydemka
+RunAs User: DESKTOP-3CKTF0G\nonydemka
+Configuration Name: 
+Machine: DESKTOP-3CKTF0G (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.exe -NoProfile -File C:\osarch\session.ps1
+Process ID: 8028
+PSVersion: 7.7.1
+PSEdition: Core
+GitCommitId: 7.7.1
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+  1) Disk usage
+  2) Ten largest files under a path
+  3) Last twenty log entries
+  4) Logged-on users
+  q) Quit
+
+DriveLetter FileSystemLabel        SizeGB FreeGB UsedPct
+----------- ---------------        ------ ------ -------
+          C                         62.80  32.50   48.00
+          D CENA_X64FREE_EN-US_DV9   7.70   0.00  100.00
+          E Data                     2.00   2.00    1.00
+
+  1) Disk usage
+  2) Ten largest files under a path
+  3) Last twenty log entries
+  4) Logged-on users
+  q) Quit
+
+   MiB FullName
+   --- --------
+183.70 C:\Windows\Logs\CBS\CbsPersist_20261212181825.log
+ 65.00 C:\Windows\Logs\CBS\CbsPersist_20261212174618.log
+ 54.50 C:\Windows\Logs\CBS\CbsPersist_20261212171633.log
+ 45.60 C:\Windows\Logs\CBS\CbsPersist_20261212175732.log
+ 15.90 C:\Windows\Logs\MoSetup\UpdateAgent.Old.log
+  8.30 C:\Windows\Logs\WinREAgent\setupact.log
+  6.50 C:\Windows\Logs\CBS\CBS.log
+  3.80 C:\Windows\Logs\MoSetup\UpdateAgent.log
+  0.90 C:\Windows\Logs\MoSetup\DeviceInventory.xml
+  0.80 C:\Windows\Logs\NetSetup\service.0.etl
+
+  1) Disk usage
+  2) Ten largest files under a path
+  3) Last twenty log entries
+  4) Logged-on users
+  q) Quit
+
+TimeCreated            LevelDisplayName ProviderName                             Id Message
+-----------            ---------------- ------------                             -- -------
+12/12/2026 11:39:53 PM Information      Microsoft-Windows-Kernel-Power          566 The system session has transitioned from 1 to 3.
+12/12/2026 11:36:38 PM Information      Microsoft-Windows-WindowsUpdateClient    19 Installation Successful: Windows successfully installed the following update:...
+12/12/2026 11:36:37 PM Information      Service Control Manager                7040 The start type of the Microsoft WdAiNisDrv Driver service was changed from de...
+12/12/2026 11:36:37 PM Information      Service Control Manager                7045 A service was installed in the system.
+12/12/2026 11:36:29 PM Information      Service Control Manager                7045 A service was installed in the system.
+12/12/2026 11:36:29 PM Information      Microsoft-Windows-FilterManager           6 File System Filter 'WdFilter' (10.0, ƒ?Z2097ƒ?Z-ƒ?Z12ƒ?Z-ƒ?Z25T09:10:10.000000000Z) has...
+12/12/2026 11:36:21 PM Information      Microsoft-Windows-FilterManager           1 File System Filter 'WdFilter' (Version 10.0, ƒ?Z2028ƒ?Z-ƒ?Z06ƒ?Z-ƒ?Z06T14:57:32.0000000...
+12/12/2026 11:36:07 PM Information      Microsoft-Windows-WindowsUpdateClient    43 Installation Started: Windows has started installing the following update: Up...
+12/12/2026 11:36:06 PM Information      Microsoft-Windows-WindowsUpdateClient    44 Windows Update started downloading an update.
+12/12/2026 11:36:04 PM Information      Microsoft-Windows-WindowsUpdateClient    44 Windows Update started downloading an update.
+12/12/2026 11:35:50 PM Information      Microsoft-Windows-Kernel-Power          566 The system session has transitioned from 0 to 1.
+12/12/2026 11:35:02 PM Information      Microsoft-Windows-WindowsUpdateClient    19 Installation Successful: Windows successfully installed the following update:...
+12/12/2026 11:29:06 PM Information      Service Control Manager                7040 The start type of the OpenSSH SSH Server service was changed from demand star...
+12/12/2026 11:28:35 PM Information      Service Control Manager                7040 The start type of the IsolationSession service was changed from auto start to...
+12/12/2026 11:28:10 PM Warning          Microsoft-Windows-DistributedCOM      10016 The application-specific permission settings do not grant Local Launch permis...
+12/12/2026 11:28:05 PM Information      Microsoft-Windows-Kernel-General         16 The access history in hive \??\C:\Users\nonydemka\AppData\Local\Packages\Micr...
+12/12/2026 11:28:05 PM Information      Service Control Manager                7040 The start type of the IsolationSession service was changed from demand start ...
+12/12/2026 11:28:05 PM Error            Service Control Manager                7023 The Downloaded Maps Manager service terminated with the following error:
+12/12/2026 11:28:03 PM Information      Service Control Manager                7040 The start type of the IsolationSession service was changed from auto start to...
+12/12/2026 11:27:55 PM Warning          Microsoft-Windows-DistributedCOM      10016 The application-specific permission settings do not grant Local Activation pe...
+
+  1) Disk usage
+  2) Ten largest files under a path
+  3) Last twenty log entries
+  4) Logged-on users
+  q) Quit
+ USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+ nonydemka             console             1  Active      none   12/12/2026 11:27 PM
+
+  1) Disk usage
+  2) Ten largest files under a path
+  3) Last twenty log entries
+  4) Logged-on users
+  q) Quit
+**********************
+PowerShell transcript end
+End time: 20261212234138
+**********************
